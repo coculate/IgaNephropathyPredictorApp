@@ -1,0 +1,320 @@
+﻿{
+  "Scenario": "Regression",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "D:\\PartTimeJobs\\C#\\IgaNephropathyPredictorApp\\IgaNephropathyPredictorApp\\Data\\igan_data.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "Age",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "IsMale",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "BaselineProteinuria_g_per_day",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "BaselineScr_umolL",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Hypertension",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "PathologySeverity",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "TreatmentWithSteroids",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "Progression3yr",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestRegression",
+        "Score": -0.1419239558674697,
+        "RuntimeInSeconds": 0.219,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e3",
+          "e0": {
+            "OutputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "NumberOfTrees": 6,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 0.9435496,
+            "LabelColumnName": "Progression3yr",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestRegression",
+        "Score": -0.16051014670734748,
+        "RuntimeInSeconds": 0.199,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e3",
+          "e0": {
+            "OutputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 6,
+            "FeatureFraction": 0.92942715,
+            "LabelColumnName": "Progression3yr",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "LightGbmRegression",
+        "Score": -0.22257129007770379,
+        "RuntimeInSeconds": 0.234,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e4",
+          "e0": {
+            "OutputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e4": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 20,
+            "LearningRate": 1.0,
+            "NumberOfTrees": 4,
+            "SubsampleFraction": 1.0,
+            "MaximumBinCountPerFeature": 254,
+            "FeatureFraction": 1.0,
+            "L1Regularization": 2E-10,
+            "L2Regularization": 1.0,
+            "LabelColumnName": "Progression3yr",
+            "FeatureColumnName": "Features"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestRegression",
+        "Score": -0.22454530010667878,
+        "RuntimeInSeconds": 0.354,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e3",
+          "e0": {
+            "OutputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ],
+            "InputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "Age",
+              "IsMale",
+              "BaselineProteinuria_g_per_day",
+              "BaselineScr_umolL",
+              "Hypertension",
+              "PathologySeverity",
+              "TreatmentWithSteroids"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e3": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "Progression3yr",
+            "FeatureColumnName": "Features"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "ReplaceMissingValues",
+      "e1": "Concatenate",
+      "e2": "FastTreeRegression",
+      "e3": "FastForestRegression",
+      "e4": "LightGbmRegression",
+      "e5": "LbfgsPoissonRegressionRegression",
+      "e6": "SdcaRegression"
+    },
+    "Schema": "e0 * e1 * (e2 + e3 + e4 + e5 + e6)",
+    "MetricName": "RSquared",
+    "ModelFilePath": "D:\\PartTimeJobs\\C#\\IgaNephropathyPredictorApp\\IgaNephropathyPredictorApp\\IGAPredictModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "RegressionTrainingOption",
+    "TrainingTime": 10,
+    "LabelColumn": "Progression3yr",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "CrossValidationValidationOption",
+      "NumberOfFolds": 5
+    }
+  }
+}
